@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家禽管理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 绿色作为主色调，代表农业和自然
+                        secondary: '#F57C00', // 橙色作为辅助色，代表活力和温暖
+                        neutral: '#F5F5F5',
+                        dark: '#1B5E20'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-4">
+                <!-- 网站标识 -->
+                <div class="flex items-center space-x-3">
+                    <button id="mobileMenuBtn" class="lg:hidden text-gray-600 p-2">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-leaf text-primary text-2xl"></i>
+                        <span class="font-bold text-xl">家禽管理</span>
+                    </div>
+                </div>
+                
+                <!-- 导航菜单 - 桌面版 -->
+                <ul class="hidden lg:flex space-x-8">
+                    <li><a href="#" class="text-primary font-medium">首页</a></li>
+                    <li><a href="#management" class="hover:text-primary transition-colors">养殖管理</a></li>
+                    <li><a href="#statistics" class="hover:text-primary transition-colors">数据统计</a></li>
+                    <li><a href="#news" class="hover:text-primary transition-colors">养殖资讯</a></li>
+                    <li><a href="#contact" class="hover:text-primary transition-colors">联系我们</a></li>
+                </ul>
+                
+                <!-- 用户操作 -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="bg-primary/10 text-primary px-4 py-2 rounded-lg hover:bg-primary/20 transition-colors">
+                        <i class="fa fa-user-circle mr-1"></i> 登录
+                    </button>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-dark transition-colors">
+                        注册
+                    </button>
+                </div>
+            </nav>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3">
+                <ul class="space-y-3">
+                    <li><a href="#" class="block py-2 text-primary font-medium">首页</a></li>
+                    <li><a href="#management" class="block py-2 hover:text-primary transition-colors">养殖管理</a></li>
+                    <li><a href="#statistics" class="block py-2 hover:text-primary transition-colors">数据统计</a></li>
+                    <li><a href="#news" class="block py-2 hover:text-primary transition-colors">养殖资讯</a></li>
+                    <li><a href="#contact" class="block py-2 hover:text-primary transition-colors">联系我们</a></li>
+                    <li class="pt-2 flex space-x-3">
+                        <button class="flex-1 bg-primary/10 text-primary px-4 py-2 rounded-lg hover:bg-primary/20 transition-colors">
+                            <i class="fa fa-user-circle mr-1"></i> 登录
+                        </button>
+                        <button class="flex-1 bg-primary text-white px-4 py-2 rounded-lg hover:bg-dark transition-colors">
+                            注册
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="pt-16">
+        <!-- 英雄区域 -->
+        <section class="bg-gradient-to-br from-primary to-dark text-white py-16 md:py-24">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center">
+                    <div class="lg:w-1/2 mb-10 lg:mb-0">
+                        <h1 class="text-3xl md:text-5xl font-bold mb-6 text-shadow leading-tight">
+                            智能家禽管理<br>提升养殖效率
+                        </h1>
+                        <p class="text-lg md:text-xl opacity-90 mb-8 max-w-lg">
+                            专业的家禽养殖管理系统，帮助养殖户科学管理鸡、鸭、鹅等家禽，提高养殖效率和产量。
+                        </p>
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                            <button class="bg-white text-primary font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all text-center">
+                                开始使用
+                            </button>
+                            <button class="bg-transparent border-2 border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-all text-center">
+                                <i class="fa fa-play-circle mr-2"></i> 观看演示
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 flex justify-center">
+                        <img src="https://picsum.photos/id/133/600/400" alt="家禽养殖管理" class="rounded-lg shadow-2xl max-w-full h-auto transform hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 养殖数据概览 -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">养殖数据概览</h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    <div class="bg-neutral rounded-xl p-5 text-center card-hover">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-egg text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-1">2,458</h3>
+                        <p class="text-gray-600 text-sm">今日产蛋量</p>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl p-5 text-center card-hover">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-chicken text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-1">15,820</h3>
+                        <p class="text-gray-600 text-sm">总存栏量</p>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl p-5 text-center card-hover">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-heartbeat text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-1">98.6%</h3>
+                        <p class="text-gray-600 text-sm">健康率</p>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl p-5 text-center card-hover">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-line-chart text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-1">+12.5%</h3>
+                        <p class="text-gray-600 text-sm">本月增长率</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 养殖管理功能 -->
+        <section id="management" class="py-16 bg-neutral">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-4">家禽养殖管理功能</h2>
+                <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">全面的管理工具，简化养殖流程，提高管理效率</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                            <i class="fa fa-list-alt text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">家禽档案管理</h3>
+                        <p class="text-gray-600 mb-4">建立详细的家禽档案，记录品种、年龄、健康状况等信息，方便追踪每只家禽的成长历程。</p>
+                        <a href="#" class="text-primary hover:text-dark transition-colors flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                            <i class="fa fa-medkit text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">健康与防疫管理</h3>
+                        <p class="text-gray-600 mb-4">记录疫苗接种、疾病治疗情况，设置健康检查提醒，及时发现和处理家禽健康问题。</p>
+                        <a href="#" class="text-primary hover:text-dark transition-colors flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                            <i class="fa fa-cutlery text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">饲料与营养管理</h3>
+                        <p class="text-gray-600 mb-4">制定科学的饲喂计划，记录饲料使用情况，分析饲料转化率，优化养殖成本。</p>
+                        <a href="#" class="text-primary hover:text-dark transition-colors flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                            <i class="fa fa-calendar-check-o text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">产蛋与繁殖管理</h3>
+                        <p class="text-gray-600 mb-4">追踪产蛋量、孵化率等关键指标，分析繁殖效率，优化繁殖计划，提高产量。</p>
+                        <a href="#" class="text-primary hover:text-dark transition-colors flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                            <i class="fa fa-area-chart text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">数据分析报表</h3>
+                        <p class="text-gray-600 mb-4">自动生成养殖数据报表，直观展示生长趋势、产蛋率等关键指标，辅助决策。</p>
+                        <a href="#" class="text-primary hover:text-dark transition-colors flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                            <i class="fa fa-mobile text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">移动管理</h3>
+                        <p class="text-gray-600 mb-4">支持手机端操作，随时随地记录和查询养殖数据，实时掌握养殖场情况。</p>
+                        <a href="#" class="text-primary hover:text-dark transition-colors flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据统计 -->
+        <section id="statistics" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-4">养殖数据统计</h2>
+                <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">直观了解养殖情况，科学分析养殖效益</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-neutral rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">家禽种类分布</h3>
+                        <div class="h-64">
+                            <canvas id="speciesChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">近6个月产蛋量趋势</h3>
+                        <div class="h-64">
+                            <canvas id="eggProductionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+    <script>
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // 考虑导航栏高度
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 初始化图表
+        // 家禽种类分布图表
+        const speciesCtx = document.getElementById('speciesChart').getContext('2d');
+        new Chart(speciesCtx, {
+            type: 'pie',
+            data: {
+                labels: ['蛋鸡', '肉鸡', '鸭子', '鹅', '火鸡'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: [
+                        '#2E7D32',
+                        '#4CAF50',
+                        '#8BC34A',
+                        '#CDDC39',
+                        '#F57C00'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    }
+                }
+            }
+        });
+        
+        // 产蛋量趋势图表
+        const eggProductionCtx = document.getElementById('eggProductionChart').getContext('2d');
+        new Chart(eggProductionCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{
+                    label: '产蛋量(个)',
+                    data: [1850, 2050, 2100, 2250, 2380, 2458],
+                    borderColor: '#2E7D32',
+                    backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
